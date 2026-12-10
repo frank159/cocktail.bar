@@ -146,7 +146,7 @@ export default function HeroSection() {
                     >
                         <Text className="font-asap text-base md:text-xl text-white/90 font-light leading-relaxed">
                             Nosso ambiente é perfeito para transformar sua noite em uma experiência única.
-                            Venha viajar pelos diversos sabores e aromas clássicos e autorais dos nossos drinks além aproveitar o
+                            Venha viajar pelos diversos sabores e aromas clássicos e autorais dos nossos drinks além de aproveitar o
                             Cocktail Bar mais Cool da cidade.
                         </Text>
                     </motion.div>
