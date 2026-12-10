@@ -94,11 +94,6 @@ const scriptVariants: Variants = {
             },
 };
 
-const lineVariants: Variants = {
-    hidden: { scaleX: 0 },
-    show: { scaleX: 1, transition: { duration: 0.15, ease: EASE } },
-};
-
 function RevealGroup({
     children,
     className = "",
@@ -167,22 +162,6 @@ function RevealScript({
         >
             {children}
         </motion.span>
-    );
-}
-
-function RevealLine({
-    className = "",
-    origin = "right",
-}: {
-    className?: string;
-    origin?: "left" | "right";
-}) {
-    return (
-        <motion.div
-            className={className}
-            variants={lineVariants}
-            style={{ transformOrigin: origin }}
-        />
     );
 }
 
@@ -496,7 +475,7 @@ export default function MainSections() {
     return (
         <div className="relative w-full flex flex-col overflow-hidden">
             { }
-            <div className="w-full bg-[#270600] text-white py-24 px-6 pb-20 md:pb-70 md:px-12 relative z-0">
+            <div className="w-full bg-[#270600] text-white py-24 px-6 pb-20 md:pb-70 md:px-30 relative z-0">
                 <div className="max-w-90rem mx-auto flex flex-col gap-24 md:gap-36">
 
                     { }
@@ -609,14 +588,16 @@ export default function MainSections() {
                                         width={1470}
                                         height={980}
                                         sizes="(min-width: 768px) 80vw, 100vw"
-                                        className="block h-auto w-full max-h-[calc(100svh-19rem)] object-contain md:max-h-[calc(100svh-16rem)]"
+                                        className="block h-auto w-full max-h-[calc(100svh-19rem)] object-contain opacity-100 transition-opacity duration-300 group-hover:opacity-30 md:max-h-[calc(100svh-16rem)]"
                                     />
 
                                     <span
                                         aria-hidden="true"
-                                        className="pointer-events-none absolute bottom-4 left-1/2 hidden -translate-x-1/2 whitespace-nowrap border border-[#00b4d8] bg-[#270600]/90 px-6 py-2 font-asap text-lg text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 md:block"
+                                        className="pointer-events-none absolute inset-0 flex items-center justify-center whitespace-nowrap font-asap text-lg text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
                                     >
-                                        Garantir meu ingresso
+                                        <span className="border border-[#00b4d8] text-white px-4 py-2">
+                                            Garantir meu ingresso
+                                        </span>
                                     </span>
                                 </button>
                             </RevealItem>
@@ -626,28 +607,19 @@ export default function MainSections() {
                                 distance={24}
                                 className="mx-auto mt-6 w-fit md:hidden"
                             >
-                                <Button
+                                <button
                                     type="button"
                                     onClick={openTickets}
                                     aria-haspopup="dialog"
+                                    className="font-asap cursor-pointer text-base md:text-lg px-6 py-2 border border-[#00b4d8] text-white hover:bg-[#00b4d8] hover:text-[#270600] transition-colors duration-300"
                                 >
                                     Garantir meu ingresso
-                                </Button>
+                                </button>
                             </RevealItem>
                         </RevealGroup>
                     </div>
                     { }
                     <div id="sobre" className="flex flex-col relative w-full -mt-16 scroll-mt-20 md:mt-0">
-                        <RevealGroup className="flex items-end md:mb-16 w-full" stagger={0.18} amount={1}>
-                            <RevealLine
-                                origin="right"
-                                className="hidden md:block flex-1 mr-4 md:mr-6 border-b border-[#D9D9D9]"
-                            />
-                            <RevealItem from={side("right", "left")} className="md:mr-[35%]">
-                                <Title as="h2">Sobre nós</Title>
-                            </RevealItem>
-                        </RevealGroup>
-
                         <div className="mb-30 md:mb-0 flex flex-col md:flex-row items-center gap-10 md:gap-16 w-full">
                             <div className="w-full md:w-1/2 relative">
                                 <Image src="/imgs/info2.png" alt="Sobre Nós" width={800} height={600} className="hidden md:block w-full h-auto object-cover relative z-10" />
@@ -661,6 +633,9 @@ export default function MainSections() {
                             </div>
 
                             <RevealGroup className="w-full md:w-1/2 flex flex-col gap-6 border-l border-[#D9D9D9] pl-2 py-2 md:border-l-0 md:pl-6">
+                                <RevealItem from={side("right", "left")} className="md:mr-[35%]">
+                                    <Title as="h2">Sobre nós</Title>
+                                </RevealItem>
                                 <RevealItem from={side("right")}>
                                     <Text className="font-asap text-base md:max-w-[520px] md:text-lg text-white/90">Nascemos da vontade de criar o bar onde nós mesmos gostaríamos de passar todas as nossas noites.</Text>
                                 </RevealItem>

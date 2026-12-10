@@ -80,19 +80,25 @@ export default function HeroSection() {
         <div id="home" className="relative w-full min-h-[100svh] bg-[#270600] overflow-hidden flex flex-col justify-center">
 
             <motion.div
-                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+                className="absolute inset-0 bg-cover bg-center bg-no-repeat md:hidden"
+                style={{ backgroundImage: "url('/imgs/bannerCocktelariaMobile.jpg')", backgroundColor: "#270600", opacity: 0.27 }}
+                initial={reduce ? false : { scale: 1.12 }}
+                animate={{ scale: 1 }}
+                transition={{ duration: 2, ease: EASE }}
+            />
+            <motion.div
+                className="absolute inset-0 hidden bg-cover bg-center bg-no-repeat md:block"
                 style={{ backgroundImage: "url('/imgs/bannerCocktelaria.jpg')", backgroundColor: "#270600", opacity: 0.27 }}
                 initial={reduce ? false : { scale: 1.12 }}
                 animate={{ scale: 1 }}
                 transition={{ duration: 2, ease: EASE }}
-            >
-                <motion.div
-                    className="absolute inset-0 bg-black/40"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 1.2, ease: "easeOut" }}
-                />
-            </motion.div>
+            />
+            <motion.div
+                className="absolute inset-0 bg-black/40"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 1.2, ease: "easeOut" }}
+            />
 
             <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 flex flex-col mt-20 md:mt-10 md:ml-12">
 
