@@ -24,6 +24,7 @@ const T = {
 
 function Word({ children, index }: { children: ReactNode; index: number }) {
     const reduce = useReducedMotion();
+
     return (
         <span className="inline-block overflow-hidden align-bottom pt-[0.12em] -mt-[0.12em] pb-[0.15em] -mb-[0.15em]">
             <motion.span
@@ -45,6 +46,7 @@ function Word({ children, index }: { children: ReactNode; index: number }) {
 
 function HeroButton({ children, index }: { children: ReactNode; index: number }) {
     const reduce = useReducedMotion();
+
     return (
         <motion.div
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.94 }}
@@ -75,11 +77,11 @@ export default function HeroSection() {
 
 
     return (
-        <div id="home" className="relative w-full min-h-[100svh] bg-zinc-950 overflow-hidden flex flex-col justify-center">
+        <div id="home" className="relative w-full min-h-[100svh] bg-[#270600] overflow-hidden flex flex-col justify-center">
 
             <motion.div
                 className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                style={{ backgroundImage: "url('/imgs/HeroSection.png')", backgroundColor: "#270600" }}
+                style={{ backgroundImage: "url('/imgs/bannerCocktelaria.jpg')", backgroundColor: "#270600", opacity: 0.27 }}
                 initial={reduce ? false : { scale: 1.12 }}
                 animate={{ scale: 1 }}
                 transition={{ duration: 2, ease: EASE }}
@@ -155,11 +157,11 @@ export default function HeroSection() {
                         </HeroButton>
                         <HeroButton index={1}>
                             <ButtonLink
-                                href="https://wa.me/5541996262562?text=Ol%C3%A1%20%3B)"
+                                href="https://www.google.com/maps/dir/?api=1&destination=Rua%20L%C3%A9lia%20Gonzalez%2C%20443%2C%20S%C3%A3o%20Francisco%2C%20Curitiba%20-%20PR"
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
-                                Fazer reserva
+                                Como chegar
                             </ButtonLink>
                         </HeroButton>
                     </div>

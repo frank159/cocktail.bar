@@ -17,7 +17,8 @@ import Image from "next/image";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import Text from "@/app/componentes/Text/Text";
 import Title from "@/app/componentes/Title/Title";
-import ButtonLink from "@/app/componentes/ButtonLink/ButtonLink";
+import Button from "@/app/componentes/Button/Button";
+import { useReservation } from "@/app/componentes/reservation/ReservationProvider";
 import ProjectModal from "@/app/componentes/ProjectCard/ProjectModal";
 
 const EMBER_COLORS = ["#0790ab", "#535301", "#270600"];
@@ -452,6 +453,7 @@ function BurnStar({ className = "", from = "left" }: { className?: string; from?
 
 export default function MainSections() {
     const [drinksMenuOpen, setDrinksMenuOpen] = useState(false);
+    const { openTickets } = useReservation();
 
     useEffect(() => {
         if (typeof window !== "undefined" && "scrollRestoration" in window.history) {
@@ -474,19 +476,6 @@ export default function MainSections() {
 
     const y = useTransform(scrollYProgress, [0, 1], [0, -200]);
 
-    const eventStarRef = useRef(null);
-    const { scrollYProgress: eventStarProgress } = useScroll({
-        target: eventStarRef,
-        offset: ["start end", "center start"],
-    });
-    const eventStarX = useSpring(
-        useTransform(eventStarProgress, [0, 1], [0, 150]),
-        {
-            stiffness: 100,
-            damping: 20,
-            mass: 1,
-        }
-    );
     const starRef = useRef(null);
     const isStarInView = useInView(starRef, { amount: 1 });
 
@@ -508,7 +497,7 @@ export default function MainSections() {
         <div className="relative w-full flex flex-col overflow-hidden">
             { }
             <div className="w-full bg-[#270600] text-white py-24 px-6 pb-20 md:pb-70 md:px-12 relative z-0">
-                <div className="max-w-90rem mx-auto flex flex-col gap-24 md:gap-56">
+                <div className="max-w-90rem mx-auto flex flex-col gap-24 md:gap-36">
 
                     { }
                     <div id="coquetelaria" className="flex flex-col md:flex-row items-center gap-10 md:gap-32 relative scroll-mt-20">
@@ -574,12 +563,16 @@ export default function MainSections() {
                     </div>
 
                     { }
-                    <div id="eventos" className="flex flex-col md:flex-row items-center gap-10 md:gap-32 relative scroll-mt-20">
-                        <RevealGroup className="w-full md:w-1/2 flex flex-col relative z-10">
+                    <div
+                        id="eventos"
+                        className="relative flex min-h-[100svh] w-full flex-col justify-center scroll-mt-20 py-8 md:min-h-[100svh] md:py-10"
+                    >
+                        <RevealGroup className="flex shrink-0 flex-col gap-3">
                             <div className="relative w-fit">
                                 <RevealItem from={side("left", "right")}>
                                     <Title as="h2">Eventos</Title>
                                 </RevealItem>
+
                                 <RevealScript
                                     duration={1.6}
                                     className="left-30 -top-13 mt-2 text-sm md:mt-0 absolute md:left-full md:top-3 md:ml-4 md:text-lg -rotate-10 font-beth-ellen text-[#00b4d8] whitespace-nowrap md:-rotate-5"
@@ -588,83 +581,76 @@ export default function MainSections() {
                                 </RevealScript>
                             </div>
 
-                            <div className="relative w-full mt-4 md:mt-0">
-                                <div className="absolute bottom-0 left-0 w-[75%] h-full z-0 md:hidden overflow-hidden">
-                                    <Image
-                                        src="/imgs/info2.png"
-                                        alt="Eventos"
-                                        fill
-                                        className="object-cover"
-                                    />
-                                </div>
-                                <div className="flex flex-col gap-3 relative z-20 py-6 md:p-0 text-right md:text-left">
-                                    <RevealItem from={side("left", "right")} className="w-full md:w-auto">
-                                        <Text className="font-asap text-base md:text-lg text-white/90">
-                                            Feche o bar para comemorar o seu momento especial em grande estilo com quem você ama. o clima aqui é outro.
-                                        </Text>
-                                    </RevealItem>
-                                    <RevealItem from={side("left", "right")} className="w-[85%] ml-auto md:ml-0 md:w-auto">
-                                        <Text className="font-asap text-base md:text-lg text-white/90">
-                                            Nosso ambiente com luz baixa, a música no volume perfeito, você reunida com as pessoas certas sendo servida por pessoas legais fazendo drinks lindos.
-                                        </Text>
-                                    </RevealItem>
-                                    <RevealItem from={side("left", "right")} className="w-[70%] ml-auto md:ml-0 md:w-auto">
-                                        <Text className="font-asap text-base md:text-lg text-white/90">
-                                            Você se diverte e a gente cuida do resto :)
-                                        </Text>
-                                    </RevealItem>
-                                    <RevealItem from="bottom" distance={24} className="mt-2 self-end md:mt-0">
-                                        <ButtonLink
-                                            href="https://wa.me/5541996262562?text=Ol%C3%A1%20%3B)"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                        >
-                                            Fazer reserva
-                                        </ButtonLink>
-                                    </RevealItem>
-                                </div>
-                            </div>
+                            <RevealItem from={side("left", "right")}>
+                                <Text className="font-asap text-base md:text-lg text-white/90">
+                                    Nos acompanhe para não perder nada!
+                                </Text>
+                            </RevealItem>
                         </RevealGroup>
 
-                        <div className="w-full md:w-1/2 relative z-99">
-                            <Image
-                                src="/imgs/info2.png"
-                                alt="Eventos"
-                                width={800}
-                                height={600}
-                                className="hidden md:block w-full h-auto object-cover"
-                            />
-                            <motion.div
-                                ref={eventStarRef}
-                                style={{ x: eventStarX }}
-                                className="absolute -top-20 left-0 md:-top-20 md:-right-8 w-34 md:w-40 lg:w-52"
+                        <RevealGroup
+                            className="flex min-h-0 flex-col mt-6 md:mt-8"
+                            amount={0.3}
+                        >
+                            <RevealItem
+                                from="bottom"
+                                className="relative left-1/2 mx-auto w-screen max-w-none -translate-x-1/2 md:static md:w-4/5 md:translate-x-0"
                             >
-                                <Image
-                                    src="/imgs/Star3.png"
-                                    alt="Estrela"
-                                    width={200}
-                                    height={200}
-                                    className="w-full h-auto"
-                                />
-                            </motion.div>
-                        </div>
-                    </div>
+                                <button
+                                    type="button"
+                                    onClick={openTickets}
+                                    aria-haspopup="dialog"
+                                    aria-label="Comprar ingressos para o Boombap Club, 18/12 às 22:30"
+                                    className="group relative mx-auto flex w-full cursor-pointer justify-center overflow-hidden focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-[#00b4d8] focus-visible:outline-offset-4"
+                                >
+                                    <Image
+                                        src="/imgs/flyer-evento.jpg"
+                                        alt="Boombap Club, 18/12 às 22:30. Line-up: DJs convidados e open mic"
+                                        width={1470}
+                                        height={980}
+                                        sizes="(min-width: 768px) 80vw, 100vw"
+                                        className="block h-auto w-full max-h-[calc(100svh-19rem)] object-contain md:max-h-[calc(100svh-16rem)]"
+                                    />
 
+                                    <span
+                                        aria-hidden="true"
+                                        className="pointer-events-none absolute bottom-4 left-1/2 hidden -translate-x-1/2 whitespace-nowrap border border-[#00b4d8] bg-[#270600]/90 px-6 py-2 font-asap text-lg text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 md:block"
+                                    >
+                                        Garantir meu ingresso
+                                    </span>
+                                </button>
+                            </RevealItem>
+
+                            <RevealItem
+                                from="bottom"
+                                distance={24}
+                                className="mx-auto mt-6 w-fit md:hidden"
+                            >
+                                <Button
+                                    type="button"
+                                    onClick={openTickets}
+                                    aria-haspopup="dialog"
+                                >
+                                    Garantir meu ingresso
+                                </Button>
+                            </RevealItem>
+                        </RevealGroup>
+                    </div>
                     { }
-                    <div id="sobre" className="flex flex-col relative w-full scroll-mt-20">
+                    <div id="sobre" className="flex flex-col relative w-full -mt-16 scroll-mt-20 md:mt-0">
                         <RevealGroup className="flex items-end md:mb-16 w-full" stagger={0.18} amount={1}>
                             <RevealLine
                                 origin="right"
                                 className="hidden md:block flex-1 mr-4 md:mr-6 border-b border-[#D9D9D9]"
                             />
-                            <RevealItem from={side("right", "left")}>
+                            <RevealItem from={side("right", "left")} className="md:mr-[35%]">
                                 <Title as="h2">Sobre nós</Title>
                             </RevealItem>
                         </RevealGroup>
 
                         <div className="mb-30 md:mb-0 flex flex-col md:flex-row items-center gap-10 md:gap-16 w-full">
                             <div className="w-full md:w-1/2 relative">
-                                <Image src="/imgs/info3.png" alt="Sobre Nós" width={800} height={600} className="hidden md:block w-full h-auto object-cover relative z-10" />
+                                <Image src="/imgs/info2.png" alt="Sobre Nós" width={800} height={600} className="hidden md:block w-full h-auto object-cover relative z-10" />
                                 <motion.div
                                     ref={starRef}
                                     style={{ y: isStarInView ? y : 0 }}
@@ -676,16 +662,13 @@ export default function MainSections() {
 
                             <RevealGroup className="w-full md:w-1/2 flex flex-col gap-6 border-l border-[#D9D9D9] pl-2 py-2 md:border-l-0 md:pl-6">
                                 <RevealItem from={side("right")}>
-                                    <Text className="font-asap text-base md:text-lg text-white/90">Nascemos da vontade de criar o bar onde nós mesmos gostaríamos de passar todas as nossas noites.</Text>
+                                    <Text className="font-asap text-base md:max-w-[520px] md:text-lg text-white/90">Nascemos da vontade de criar o bar onde nós mesmos gostaríamos de passar todas as nossas noites.</Text>
                                 </RevealItem>
                                 <RevealItem from={side("right")}>
-                                    <Text className="font-asap text-base md:text-lg text-white/90">Não queríamos apenas servir bebidas, mas construir um espaço acolhedor com luz baixa, som de qualidade e um balcão onde todo mundo se sente em casa.</Text>
+                                    <Text className="font-asap text-base md:max-w-[520px] md:text-lg text-white/90">Não queríamos apenas servir bebidas, mas construir um espaço acolhedor com luz baixa, som de qualidade e um balcão onde todo mundo se sente em casa.</Text>
                                 </RevealItem>
                                 <RevealItem from={side("right")}>
-                                    <Text className="font-asap text-base md:text-lg text-white/90">Aqui, a alta coquetelaria perde a postura séria e ganha frescor, criatividade e muita energia boa.</Text>
-                                </RevealItem>
-                                <RevealItem from={side("right")}>
-                                    <Text className="font-asap text-base md:text-lg text-white/90">Somos apaixonados por misturar sabores, conectar pessoas e criar momentos incríveis.</Text>
+                                    <Text className="font-asap text-base md:max-w-[520px] md:text-lg text-white/90">Somos apaixonados por misturar sabores, conectar pessoas e criar momentos incríveis.</Text>
                                 </RevealItem>
                             </RevealGroup>
 
@@ -730,7 +713,7 @@ export default function MainSections() {
                                 <Title as="h2">Contato</Title>
                             </RevealItem>
                             <RevealScript className="font-beth-ellen md:mb-1 text-[#00b4d8] md:ml-4 md:text-lg ">
-                                Manda um alô!
+                                Manda um oi!
                             </RevealScript>
                         </div>
                         <div className="flex flex-col gap-6 max-w-2xl">
@@ -743,15 +726,23 @@ export default function MainSections() {
                             <RevealItem from="left">
                                 <Text className="font-asap text-base md:text-lg text-white/90">Se quiser garantir o seu lugar no balcão ou tirar alguma dúvida sobre festas e eventos, é só mandar uma mensagem no nosso WhatsApp  ;)</Text>
                             </RevealItem>
-                            <RevealItem from="right" className="w-fit mt-4 self-end">
+                            <RevealItem from="right" className="w-fit mt-4 self-start flex flex-wrap gap-3">
                                 <a
                                     href="https://wa.me/5541996262562?text=Ol%C3%A1%20%3B)"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="font-asap cursor-pointer text-base md:text-lg px-8 py-2 border border-[#00b4d8] text-white hover:bg-[#00b4d8] hover:text-[#270600] transition-colors duration-300"
                                 >
-                                    Garantir meu lugar
+                                    WhatsApp
                                 </a>
+                                <Button
+                                    type="button"
+                                    onClick={openTickets}
+                                    aria-haspopup="dialog"
+                                    className="font-asap cursor-pointer text-base md:text-lg px-8 py-2 border border-[#00b4d8] text-white hover:bg-[#00b4d8] hover:text-[#270600] transition-colors duration-300"
+                                >
+                                    Garantir meu ingresso
+                                </Button>
                             </RevealItem>
                         </div>
                     </RevealGroup>

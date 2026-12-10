@@ -147,7 +147,7 @@ function ModalContent({
   onClose,
 }: ModalContentProps) {
   const reduceMotion = useReducedMotion();
-  const bg = '#480102'
+  const bg = 'none'
   const { visible: showClose, onScroll } = useHideOnScroll();
 
   useEffect(() => {
